@@ -1,0 +1,218 @@
+<Window x:Class="XInfinity.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="XInfinity" Width="1100" Height="700"
+        MinWidth="900" MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None" AllowsTransparency="True"
+        Background="Transparent" ResizeMode="CanResize"
+        Loaded="Window_Loaded">
+    <Window.Resources>
+        <Style x:Key="WindowButton" TargetType="Button">
+            <Setter Property="Width" Value="38"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Foreground" Value="#D8D0E5"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Chrome" Background="{TemplateBinding Background}" CornerRadius="7">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Chrome" Property="Background" Value="#30253F"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Chrome" Property="Background" Value="#49305F"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="InputBox" TargetType="TextBox">
+            <Setter Property="Foreground" Value="#F5F0FC"/>
+            <Setter Property="CaretBrush" Value="#C084FC"/>
+            <Setter Property="Background" Value="#171321"/>
+            <Setter Property="BorderBrush" Value="#393047"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="15,13"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Height" Value="48"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#9333EA" Offset="0"/>
+                        <GradientStop Color="#6D28D9" Offset="1"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder" CornerRadius="12" Background="{TemplateBinding Background}">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#A855F7" BlurRadius="18" ShadowDepth="0" Opacity="0.28"/>
+                            </Border.Effect>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.88"/>
+                                <Setter TargetName="ButtonBorder" Property="RenderTransform">
+                                    <Setter.Value><ScaleTransform ScaleX="1.015" ScaleY="1.015"/></Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.72"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border x:Name="WindowFrame" CornerRadius="20" BorderBrush="#5B347B" BorderThickness="1"
+            Background="#0B0911" ClipToBounds="True">
+        <Border.Effect>
+            <DropShadowEffect Color="#8B5CF6" BlurRadius="35" ShadowDepth="0" Opacity="0.22"/>
+        </Border.Effect>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="48"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="42"/>
+            </Grid.RowDefinitions>
+            <Grid.Background>
+                <RadialGradientBrush GradientOrigin="0.78,0.12" Center="0.78,0.12" RadiusX="0.85" RadiusY="0.9">
+                    <GradientStop Color="#251239" Offset="0"/>
+                    <GradientStop Color="#100C18" Offset="0.48"/>
+                    <GradientStop Color="#09080E" Offset="1"/>
+                </RadialGradientBrush>
+            </Grid.Background>
+
+            <!-- Subtle ambient light -->
+            <Ellipse Width="460" Height="460" HorizontalAlignment="Right" VerticalAlignment="Top"
+                     Margin="0,-190,-100,0" IsHitTestVisible="False">
+                <Ellipse.Fill>
+                    <RadialGradientBrush>
+                        <GradientStop Color="#557C2BEA" Offset="0"/>
+                        <GradientStop Color="#007C2BEA" Offset="1"/>
+                    </RadialGradientBrush>
+                </Ellipse.Fill>
+            </Ellipse>
+
+            <!-- Custom title bar -->
+            <Grid Grid.Row="0" Background="#120E19" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="20,0">
+                    <Border Width="18" Height="18" CornerRadius="5" Background="#8B35D6" Margin="0,0,9,0">
+                        <TextBlock Text="X" Foreground="White" FontWeight="Bold" FontSize="12"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="XINFINITY" Foreground="#EDE6F7" FontWeight="Bold"
+                               FontSize="11" VerticalAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,10,0">
+                    <Button Style="{StaticResource WindowButton}" Content="—" Click="Minimize_Click"/>
+                    <Button Style="{StaticResource WindowButton}" Content="×" FontSize="20" Click="Close_Click"/>
+                </StackPanel>
+            </Grid>
+
+            <Grid Grid.Row="1" Margin="54,26,54,18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.1*"/>
+                    <ColumnDefinition Width="0.9*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Brand panel -->
+                <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="8,0,36,0"
+                            x:Name="BrandPanel" Opacity="0">
+                    <Grid Width="112" Height="112" HorizontalAlignment="Left" Margin="0,0,0,25"
+                          RenderTransformOrigin="0.5,0.5" x:Name="LogoTransform">
+                        <Grid.RenderTransform><ScaleTransform ScaleX="0.72" ScaleY="0.72"/></Grid.RenderTransform>
+                        <Ellipse Fill="#221C2D" Stroke="#A855F7" StrokeThickness="1.5">
+                            <Ellipse.Effect><DropShadowEffect x:Name="LogoGlow" Color="#B45CFF" BlurRadius="25" ShadowDepth="0" Opacity="0.8"/></Ellipse.Effect>
+                        </Ellipse>
+                        <TextBlock Text="X" FontSize="76" FontWeight="Black" Foreground="#C084FC"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-8,0,0">
+                            <TextBlock.Effect><DropShadowEffect Color="#A855F7" BlurRadius="16" ShadowDepth="0" Opacity="0.9"/></TextBlock.Effect>
+                        </TextBlock>
+                    </Grid>
+                    <TextBlock Text="XInfinity" FontSize="43" FontWeight="Bold" Foreground="#F7F1FF"/>
+                    <TextBlock Text="YOUR GAMING. YOUR INFINITY." FontSize="11" FontWeight="SemiBold"
+                               Foreground="#B78BE6" Margin="2,9,0,0"/>
+                    <Border Height="1" Width="250" Background="#49305F" HorizontalAlignment="Left" Margin="0,27,0,22"/>
+                    <TextBlock Text="People Over Profit." FontSize="23" FontWeight="SemiBold" Foreground="#E9D5FF"/>
+                    <TextBlock Text="Built for players. Not for profit." FontSize="14" Foreground="#A69BB8" Margin="0,9,0,0"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,30,0,0">
+                        <Border Background="#1B2A20" BorderBrush="#315B3B" BorderThickness="1" CornerRadius="20" Padding="11,6" Margin="0,0,8,0">
+                            <TextBlock Text="●  ALWAYS FREE" FontSize="10" Foreground="#8BE0A2" FontWeight="SemiBold"/>
+                        </Border>
+                        <Border Background="#21182D" BorderBrush="#4B3263" BorderThickness="1" CornerRadius="20" Padding="11,6">
+                            <TextBlock Text="NO ADS" FontSize="10" Foreground="#D8B4FE" FontWeight="SemiBold"/>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Login card -->
+                <Border Grid.Column="1" x:Name="LoginCard" Opacity="0" CornerRadius="22"
+                        Background="#CC171321" BorderBrush="#49345D" BorderThickness="1"
+                        Padding="34" VerticalAlignment="Center" MaxWidth="390"
+                        RenderTransformOrigin="0.5,0.5">
+                    <Border.RenderTransform><TranslateTransform Y="35"/></Border.RenderTransform>
+                    <Border.Effect><DropShadowEffect Color="#000000" BlurRadius="30" ShadowDepth="10" Opacity="0.35"/></Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="WELCOME BACK" FontSize="11" FontWeight="Bold"
+                                   Foreground="#B78BE6"/>
+                        <TextBlock Text="Enter the arena." FontSize="29" FontWeight="Bold"
+                                   Foreground="#F7F1FF" Margin="0,10,0,7"/>
+                        <TextBlock Text="Sign in to continue to XInfinity." FontSize="13"
+                                   Foreground="#A69BB8" Margin="0,0,0,28"/>
+
+                        <TextBlock Text="USERNAME OR EMAIL" FontSize="10" FontWeight="SemiBold"
+                                   Foreground="#C4B5D5" Margin="1,0,0,9"/>
+                        <TextBox x:Name="UsernameBox" Style="{StaticResource InputBox}"
+                                 Text="Player" Margin="0,0,0,19"/>
+
+                        <TextBlock Text="PASSWORD" FontSize="10" FontWeight="SemiBold"
+                                   Foreground="#C4B5D5" Margin="1,0,0,9"/>
+                        <PasswordBox x:Name="PasswordBox" Height="48" Padding="15,13"
+                                     FontSize="14" Foreground="#F5F0FC" Background="#171321"
+                                     BorderBrush="#393047" BorderThickness="1"
+                                     CaretBrush="#C084FC" Margin="0,0,0,13"/>
+
+                        <TextBlock x:Name="StatusText" Text=" " Foreground="#FCA5A5"
+                                   FontSize="11" Margin="1,0,0,8" TextWrapping="Wrap"/>
+                        <Button Style="{StaticResource PrimaryButton}" Content="SIGN IN  →"
+                                Click="SignIn_Click"/>
+                        <TextBlock Text=" " Margin="0,10,0,0"/>
+                        <TextBlock Text="New here? Account creation will arrive later."
+                                   FontSize="11" Foreground="#8E829E" TextAlignment="Center"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Grid Grid.Row="2" Margin="25,0">
+                <TextBlock Text="XINFINITY  •  EARLY BUILD" Foreground="#71677D" FontSize="9" VerticalAlignment="Center"/>
+                <TextBlock Text="PEOPLE OVER PROFIT." Foreground="#71677D" FontSize="9" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
